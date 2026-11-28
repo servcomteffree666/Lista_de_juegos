@@ -27,7 +27,7 @@
         /* HEADER */
         header {
             background: var(--blanco);
-            padding: 12px 16px;
+            padding: 10px 16px;
             box-shadow: 0 2px 8px rgba(11, 37, 69, 0.1);
             position: sticky;
             top: 0;
@@ -40,9 +40,40 @@
         }
 
         .logo-container { display: flex; align-items: center; gap: 10px; }
-        .logo-container img { height: 48px; width: auto; object-fit: contain; }
-        .logo-container h2 { font-size: 20px; }
-        .header-actions { display: flex; align-items: center; flex: 1; min-width: 220px; max-width: 500px; }
+        .logo-container img { height: 46px; width: auto; object-fit: contain; }
+        .logo-container h2 { font-size: 19px; }
+
+        .btn-ubicacion-header {
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            color: var(--azul-oscuro);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn-ubicacion-header:hover {
+            border-color: var(--celeste);
+            background: #e0f2fe;
+        }
+
+        .punto-estado {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .punto-abierto { background: #16a34a; box-shadow: 0 0 6px #16a34a; }
+        .punto-cerrado { background: #dc2626; }
+
+        .header-actions { display: flex; align-items: center; flex: 1; min-width: 220px; max-width: 460px; }
 
         #buscador {
             width: 100%;
@@ -120,6 +151,33 @@
         .contenedor { max-width: 1200px; margin: 14px auto; padding: 0 12px; }
         .estado-carga { text-align: center; padding: 30px 15px; font-size: 15px; color: var(--azul-medio); font-weight: 600; }
 
+        /* CAJA DE SUGERENCIA CUANDO NO HAY RESULTADOS */
+        .caja-no-encontrado {
+            display: none;
+            background: var(--blanco);
+            border: 2px dashed #94a3b8;
+            border-radius: 14px;
+            padding: 24px 16px;
+            text-align: center;
+            max-width: 480px;
+            margin: 20px auto;
+        }
+        .caja-no-encontrado h4 { color: var(--azul-oscuro); font-size: 16px; margin-bottom: 6px; }
+        .caja-no-encontrado p { color: #475569; font-size: 13px; margin-bottom: 14px; line-height: 1.4; }
+        .btn-pedir-faltante {
+            background: var(--verde-wa);
+            color: #052e16;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         .grid-juegos {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
@@ -133,10 +191,11 @@
             box-shadow: 0 3px 6px rgba(0,0,0,0.07);
             display: flex;
             flex-direction: column;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
             border: 2px solid transparent;
             cursor: pointer;
             position: relative;
+            user-select: none;
         }
 
         .card-juego:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(11,37,69,0.12); }
@@ -171,6 +230,7 @@
             font-size: 13px;
             color: var(--azul-medio);
             z-index: 2;
+            transition: all 0.15s;
         }
 
         .card-juego.seleccionado .check-seleccion {
@@ -184,6 +244,9 @@
             aspect-ratio: 3/4;
             background: #e2e8f0;
             overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .portada-box img {
@@ -195,6 +258,42 @@
 
         .info-juego { padding: 8px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
         .titulo-juego { font-size: 13px; font-weight: 700; color: var(--azul-oscuro); line-height: 1.25; text-align: center; }
+
+        /* FOOTER DE TIENDA */
+        footer {
+            max-width: 1200px;
+            margin: 28px auto 12px;
+            padding: 0 12px;
+        }
+        .footer-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 2px 8px rgba(11, 37, 69, 0.08);
+            border-top: 4px solid var(--azul-oscuro);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .footer-card h4 {
+            color: var(--azul-oscuro);
+            font-size: 14px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-card p { color: #334155; }
+        .link-mapa {
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--azul-medio);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .link-mapa:hover { text-decoration: underline; }
 
         /* BARRA INFERIOR DE PEDIDO */
         .barra-pedido {
@@ -244,30 +343,32 @@
             align-items: center;
             gap: 4px;
             white-space: nowrap;
+            text-decoration: none;
         }
 
         /* AJUSTES ESPECÍFICOS PARA CELULAR */
         @media (max-width: 600px) {
             header {
-                position: relative; /* Evita que tape media pantalla en móvil */
+                position: relative;
                 padding: 10px 12px;
                 gap: 8px;
             }
             .logo-container img { height: 36px; }
-            .logo-container h2 { font-size: 17px; }
+            .logo-container h2 { font-size: 16px; }
+            .btn-ubicacion-header { padding: 6px 10px; font-size: 11px; }
             .header-actions { min-width: 100%; }
             #buscador { padding: 8px 14px; font-size: 14px; }
 
             .grid-juegos {
-                grid-template-columns: repeat(2, 1fr); /* 2 columnas exactas en celular */
+                grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
             }
             .titulo-juego { font-size: 12px; }
-            .resumen-pedido span { display: none; } /* Oculta subtítulo largo para dar espacio a botones */
+            .resumen-pedido span { display: none; }
             .resumen-pedido strong { font-size: 13px; }
         }
 
-        /* MODAL */
+        /* MODALES */
         .modal {
             display: none;
             position: fixed;
@@ -285,7 +386,7 @@
             border-radius: 14px;
             max-width: 500px;
             width: 100%;
-            max-height: 85vh;
+            max-height: 88vh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -301,13 +402,91 @@
         }
 
         .modal-body { padding: 16px; overflow-y: auto; }
-        .modal-body input, .modal-body select {
+        .modal-body input, .modal-body select, .modal-body textarea {
             width: 100%;
             padding: 9px;
             margin: 5px 0 12px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             font-size: 14px;
+            font-family: inherit;
+        }
+
+        .info-box-tienda {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .info-box-tienda strong { color: var(--azul-oscuro); }
+
+        .badge-estado-tienda {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .badge-abierto { background: #dcfce7; color: #166534; }
+        .badge-cerrado { background: #fee2e2; color: #991b1b; }
+
+        .botones-tienda-modal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .btn-maps {
+            background: var(--azul-medio);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .btn-copiar-dir {
+            background: #e2e8f0;
+            color: var(--azul-oscuro);
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .barra-acciones-lista {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .btn-vaciar {
+            background: #f1f5f9;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .item-lista-modal {
@@ -330,15 +509,31 @@
             font-weight: bold;
             flex-shrink: 0;
         }
+
+        .nota-presencial {
+            background: #eff6ff;
+            border-left: 3px solid var(--azul-medio);
+            padding: 8px 10px;
+            font-size: 12px;
+            color: #1e3a8a;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
     </style>
 </head>
 <body>
 
 <header>
     <div class="logo-container">
-        <img src="https://drive.google.com/thumbnail?id=PEGA_AQUI_EL_ID_DEL_LOGO&sz=w400" alt="SERVCOMPTEC EMN" onerror="this.style.display='none'; document.getElementById('tituloFallback').style.display='block';">
+        <img id="logoImg" src="logo_2026.png" alt="SERVCOMPTEC EMN" onerror="manejarErrorLogo(this)">
         <h2 id="tituloFallback" style="display:none; color:#0b2545;">SERVCOMPTEC <span style="color:#38b6ff;">EMN</span></h2>
     </div>
+
+    <button class="btn-ubicacion-header" onclick="abrirModal('modalTienda')">
+        <span class="punto-estado" id="puntoEstadoHeader"></span>
+        <span>📍 Local y Horarios</span>
+    </button>
+
     <div class="header-actions">
         <input type="text" id="buscador" placeholder="Buscar juego por nombre..." oninput="filtrarJuegos()">
     </div>
@@ -366,8 +561,35 @@
 
 <div class="contenedor">
     <div id="estadoCarga" class="estado-carga">Cargando catálogo de juegos...</div>
+
+    <!-- CAJA CUANDO NO ENCUENTRAN UN JUEGO -->
+    <div class="caja-no-encontrado" id="cajaNoEncontrado">
+        <h4>¿No encontraste "<span id="textoBuscadoSpan"></span>"?</h4>
+        <p>Si el juego no aparece en el catálogo, consúltanos directamente por WhatsApp para verificar disponibilidad o conseguirlo para ti.</p>
+        <button class="btn-pedir-faltante" onclick="consultarJuegoFaltante()">
+            📲 Consultar por este juego en WhatsApp
+        </button>
+    </div>
+
     <div class="grid-juegos" id="gridJuegos"></div>
 </div>
+
+<!-- FOOTER CON DIRECCIÓN Y HORARIOS -->
+<footer>
+    <div class="footer-card">
+        <div>
+            <h4>📍 Ubicación del Local</h4>
+            <p><strong>Villa Fátima</strong>, frente al mercado, <strong>Galería Jorge &amp; Martha #234, Local N° 10</strong> (entre Mutual La Primera y Manaco).</p>
+            <a href="https://goo.gl/maps/a8QzuDwDD5fxR9p26" target="_blank" rel="noopener" class="link-mapa">🗺️ Ver ubicación en Google Maps &rarr;</a>
+        </div>
+        <div>
+            <h4>🕒 Horarios de Atención</h4>
+            <p><strong>Lunes a Viernes:</strong> 09:30 a 12:00 y 14:30 a 19:00</p>
+            <p><strong>Sábados:</strong> 09:00 a 13:00</p>
+            <p style="margin-top:6px;"><strong>📲 Celular / WhatsApp:</strong> 69906877</p>
+        </div>
+    </div>
+</footer>
 
 <!-- BARRA INFERIOR -->
 <div class="barra-pedido">
@@ -381,25 +603,80 @@
     </div>
 </div>
 
+<!-- MODAL UBICACIÓN Y HORARIOS -->
+<div class="modal" id="modalTienda" onclick="cerrarSiClickFuera(event, 'modalTienda')">
+    <div class="modal-contenido">
+        <div class="modal-header">
+            <h3>📍 SERVCOMPTEC EMN</h3>
+            <button onclick="cerrarModal('modalTienda')" style="background:none;border:none;color:white;font-size:22px;cursor:pointer;line-height:1;">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="badgeEstadoModal" class="badge-estado-tienda">Verificando horario...</div>
+
+            <div class="info-box-tienda">
+                <p><strong>Dirección:</strong><br>
+                Villa Fátima, frente al mercado, Galería Jorge &amp; Martha #234, Local N° 10 (entre Mutual La Primera y Manaco).</p>
+            </div>
+
+            <div class="info-box-tienda">
+                <p><strong>Horarios de Atención:</strong><br>
+                • <strong>Lunes a Viernes:</strong> 09:30 a 12:00 y 14:30 a 19:00<br>
+                • <strong>Sábados:</strong> 09:00 a 13:00<br>
+                • <strong>Domingos:</strong> Cerrado</p>
+            </div>
+
+            <div class="info-box-tienda" style="margin-bottom:14px;">
+                <p><strong>Atención Presencial:</strong><br>
+                Trae tu consola o adquiere tu disco duro de 500 GB / 1 TB directamente en nuestro local.</p>
+            </div>
+
+            <div class="botones-tienda-modal">
+                <a href="https://goo.gl/maps/a8QzuDwDD5fxR9p26" target="_blank" rel="noopener" class="btn-maps">
+                    🗺️ Abrir Google Maps
+                </a>
+                <button class="btn-copiar-dir" id="btnCopiarDir" onclick="copiarDireccion()">
+                    📋 Copiar dirección
+                </button>
+            </div>
+
+            <a href="https://wa.me/59169906877?text=Hola%20SERVCOMPTEC%20EMN%2C%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" class="btn-whatsapp" style="width:100%;justify-content:center;margin-top:10px;padding:11px;">
+                📲 Escribir al 69906877
+            </a>
+        </div>
+    </div>
+</div>
+
 <!-- MODAL LISTA SELECCIONADA -->
-<div class="modal" id="modalLista">
+<div class="modal" id="modalLista" onclick="cerrarSiClickFuera(event, 'modalLista')">
     <div class="modal-contenido">
         <div class="modal-header">
             <h3>Tu Lista de Juegos</h3>
-            <button onclick="cerrarModal('modalLista')" style="background:none;border:none;color:white;font-size:20px;cursor:pointer;">&times;</button>
+            <button onclick="cerrarModal('modalLista')" style="background:none;border:none;color:white;font-size:22px;cursor:pointer;line-height:1;">&times;</button>
         </div>
         <div class="modal-body">
+            <div class="nota-presencial">
+                📍 Instalación en consola o entrega de disco duro en nuestro local de <strong>Villa Fátima (Galería Jorge &amp; Martha #234, Local N° 10)</strong>.
+            </div>
+
             <label><b>Tu Nombre (opcional):</b></label>
             <input type="text" id="nombreCliente" placeholder="Ej: Carlos">
             
             <label><b>¿Dónde se instalarán?</b></label>
             <select id="tipoServicio">
-                <option value="Consola Propia">En mi consola (PS4 / Switch / Wii / etc.)</option>
+                <option value="Consola Propia (en tienda)">En mi consola (PS4 / Switch / Wii / etc.)</option>
                 <option value="Disco Externo 500 GB">Disco Duro 500 GB</option>
                 <option value="Disco Externo 1 TB">Disco Duro 1 TB</option>
             </select>
 
-            <div id="contenedorItemsModal" style="margin-top:10px;"></div>
+            <label><b>¿Buscas algún juego que no viste en la lista? (opcional):</b></label>
+            <textarea id="juegosExtra" rows="2" placeholder="Ej: Pes 2013, God of War Ascension..."></textarea>
+
+            <div class="barra-acciones-lista" id="barraAccionesLista" style="display:none;">
+                <span style="font-size:13px;font-weight:700;color:var(--azul-oscuro);" id="totalEnModal">0 juegos</span>
+                <button class="btn-vaciar" onclick="vaciarSeleccion()">🗑️ Vaciar lista</button>
+            </div>
+
+            <div id="contenedorItemsModal" style="margin-top:6px;"></div>
             
             <button onclick="enviarWhatsApp()" class="btn-whatsapp" style="width:100%;justify-content:center;margin-top:15px;padding:12px;">
                 📲 Enviar lista al +591 69906877
@@ -412,6 +689,7 @@
     const WHATSAPP_NUMERO = "59169906877";
     const API_KEY = "AIzaSyBbW8mTJT54aB1vmSHcnZNdXBZr9-JsH18";
     const FOLDER_ID = "1eZAF6gK7aud4mjoBQ0-NdFbIaCIyrA0h";
+    const DIRECCION_TEXTO = "Villa Fátima, frente al mercado, Galería Jorge & Martha #234, Local N° 10 (entre Mutual La Primera y Manaco)";
 
     let catalogo = [];
     let seleccionados = new Map();
@@ -419,11 +697,86 @@
     let subcategoriaActual = "TODAS";
 
     window.onload = () => {
+        actualizarEstadoHorario();
+        setInterval(actualizarEstadoHorario, 60000);
         cargarDesdeDrive();
     };
 
+    /* CÁLCULO DE HORARIO EN TIEMPO REAL (LA PAZ, BOLIVIA) */
+    function actualizarEstadoHorario() {
+        const ahoraBolivia = new Date(new Date().toLocaleString("en-US", { timeZone: "America/La_Paz" }));
+        const dia = ahoraBolivia.getDay(); // 0 = Domingo, 1..5 = Lun-Vie, 6 = Sábado
+        const minutosActuales = ahoraBolivia.getHours() * 60 + ahoraBolivia.getMinutes();
+
+        let abierto = false;
+        let mensajeDetalle = "";
+
+        if (dia >= 1 && dia <= 5) {
+            // Lunes a Viernes: 9:30 (570) a 12:00 (720) y 14:30 (870) a 19:00 (1140)
+            if ((minutosActuales >= 570 && minutosActuales < 720) || (minutosActuales >= 870 && minutosActuales < 1140)) {
+                abierto = true;
+                mensajeDetalle = minutosActuales < 720 ? "Abierto ahora (cierra a las 12:00)" : "Abierto ahora (cierra a las 19:00)";
+            } else if (minutosActuales < 570) {
+                mensajeDetalle = "Cerrado ahora · Abre hoy a las 09:30";
+            } else if (minutosActuales >= 720 && minutosActuales < 870) {
+                mensajeDetalle = "Cerrado al mediodía · Abre a las 14:30";
+            } else {
+                mensajeDetalle = dia === 5 ? "Cerrado · Abre el sábado a las 09:00" : "Cerrado · Abre mañana a las 09:30";
+            }
+        } else if (dia === 6) {
+            // Sábado: 9:00 (540) a 13:00 (780)
+            if (minutosActuales >= 540 && minutosActuales < 780) {
+                abierto = true;
+                mensajeDetalle = "Abierto ahora (cierra a las 13:00)";
+            } else if (minutosActuales < 540) {
+                mensajeDetalle = "Cerrado ahora · Abre hoy a las 09:00";
+            } else {
+                mensajeDetalle = "Cerrado · Abre el lunes a las 09:30";
+            }
+        } else {
+            mensajeDetalle = "Cerrado (Domingo) · Abre el lunes a las 09:30";
+        }
+
+        const punto = document.getElementById("puntoEstadoHeader");
+        const badgeModal = document.getElementById("badgeEstadoModal");
+
+        if (punto) {
+            punto.className = `punto-estado ${abierto ? "punto-abierto" : "punto-cerrado"}`;
+        }
+        if (badgeModal) {
+            badgeModal.className = `badge-estado-tienda ${abierto ? "badge-abierto" : "badge-cerrado"}`;
+            badgeModal.innerText = `${abierto ? "🟢" : "🔴"} ${mensajeDetalle}`;
+        }
+    }
+
+    function copiarDireccion() {
+        navigator.clipboard.writeText(DIRECCION_TEXTO).then(() => {
+            const btn = document.getElementById("btnCopiarDir");
+            const original = btn.innerText;
+            btn.innerText = "✅ ¡Dirección copiada!";
+            setTimeout(() => { btn.innerText = original; }, 2000);
+        });
+    }
+
+    function manejarErrorLogo(img) {
+        if (!img.dataset.intentoJpg) {
+            img.dataset.intentoJpg = "true";
+            img.src = "logo_2026.jpg";
+        } else {
+            img.style.display = "none";
+            document.getElementById("tituloFallback").style.display = "block";
+        }
+    }
+
+    function normalizarTexto(texto) {
+        return texto
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+
     function normalizarConsola(nombreCarpeta) {
-        const n = nombreCarpeta.toLowerCase();
+        const n = normalizarTexto(nombreCarpeta);
         if (n.includes("ps4")) return "PS4";
         if (n.includes("ps3")) return "PS3";
         if (n.includes("ps2")) return "PS2";
@@ -435,18 +788,18 @@
         return nombreCarpeta;
     }
 
-    function normalizarSubcategoria(nombreCarpeta) {
-        const n = nombreCarpeta.toLowerCase();
+    function normalizarSubcategoria(nombreCarpeta, subcatPadre = null) {
+        const n = normalizarTexto(nombreCarpeta);
         if (n.includes("arcade")) return "Arcade";
         if (n.includes("kinect")) return "Kinect";
-        return "Juegos Xbox 360";
+        return subcatPadre || "Juegos Xbox 360";
     }
 
     async function listarArchivosDrive(folderId) {
         let archivos = [];
         let pageToken = "";
         do {
-            const url = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+trashed=false&fields=nextPageToken,files(id,name,mimeType)&pageSize=1000&key=${API_KEY}${pageToken ? `&pageToken=${pageToken}` : ""}`;
+            const url = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+trashed=false&fields=nextPageToken,files(id,name,mimeType,thumbnailLink)&pageSize=1000&key=${API_KEY}${pageToken ? `&pageToken=${pageToken}` : ""}`;
             const res = await fetch(url);
             const data = await res.json();
             if (data.error) throw new Error(data.error.message);
@@ -459,7 +812,7 @@
     async function explorarCarpeta(folderId, consolaPadre = null, subcategoriaPadre = null) {
         const items = await listarArchivosDrive(folderId);
         const subcarpetas = items.filter(f => f.mimeType === "application/vnd.google-apps.folder");
-        const imagenes = items.filter(f => f.mimeType.startsWith("image/"));
+        const imagenes = items.filter(f => f.mimeType && f.mimeType.startsWith("image/"));
 
         imagenes.forEach(img => {
             const consola = consolaPadre || "General";
@@ -467,11 +820,15 @@
             agregarJuegoCatalogo(img, consola, subcat);
         });
 
-        for (const carpeta of subcarpetas) {
-            const consolaDetectada = consolaPadre || normalizarConsola(carpeta.name);
-            const subcatDetectada = consolaDetectada === "Xbox 360" ? normalizarSubcategoria(carpeta.name) : null;
-            await explorarCarpeta(carpeta.id, consolaDetectada, subcatDetectada);
-        }
+        await Promise.all(
+            subcarpetas.map(carpeta => {
+                const consolaDetectada = consolaPadre || normalizarConsola(carpeta.name);
+                const subcatDetectada = consolaDetectada === "Xbox 360"
+                    ? normalizarSubcategoria(carpeta.name, subcategoriaPadre)
+                    : null;
+                return explorarCarpeta(carpeta.id, consolaDetectada, subcatDetectada);
+            })
+        );
     }
 
     async function cargarDesdeDrive() {
@@ -482,12 +839,32 @@
 
         try {
             await explorarCarpeta(FOLDER_ID);
-            catalogo.sort((a, b) => a.titulo.localeCompare(b.titulo));
+            catalogo.sort((a, b) => a.titulo.localeCompare(b.titulo, "es", { sensitivity: "base" }));
             estado.style.display = catalogo.length === 0 ? "block" : "none";
             if (catalogo.length === 0) estado.innerText = "No se encontraron imágenes en la carpeta indicada.";
             renderizarJuegos();
         } catch (err) {
             estado.innerText = "Error al cargar el catálogo: " + err.message;
+        }
+    }
+
+    function obtenerUrlImagen(file) {
+        if (file.thumbnailLink) {
+            return file.thumbnailLink.replace(/=s\d+$/, "=s500");
+        }
+        return `https://lh3.googleusercontent.com/d/${file.id}=w500`;
+    }
+
+    function manejarErrorPortada(img, fileId, titulo) {
+        if (!img.dataset.fallback1) {
+            img.dataset.fallback1 = "true";
+            img.src = `https://lh3.googleusercontent.com/d/${fileId}=w500`;
+        } else if (!img.dataset.fallback2) {
+            img.dataset.fallback2 = "true";
+            img.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w500`;
+        } else {
+            img.onerror = null;
+            img.parentElement.innerHTML = `<div style="padding:12px;text-align:center;color:#64748b;font-size:12px;font-weight:600;">🎮<br>${titulo}</div>`;
         }
     }
 
@@ -498,10 +875,11 @@
         catalogo.push({
             id: file.id,
             titulo: nombreLimpio,
+            tituloNormalizado: normalizarTexto(nombreLimpio),
             consola: consola,
             subcategoria: subcategoria,
             etiqueta: etiqueta,
-            imagen: `https://drive.google.com/thumbnail?id=${file.id}&sz=w500`
+            imagen: obtenerUrlImagen(file)
         });
     }
 
@@ -533,45 +911,103 @@
     }
 
     function renderizarJuegos() {
-        const texto = document.getElementById("buscador").value.toLowerCase();
+        const textoOriginal = document.getElementById("buscador").value.trim();
+        const texto = normalizarTexto(textoOriginal);
         const grid = document.getElementById("gridJuegos");
+        const estado = document.getElementById("estadoCarga");
+        const cajaNoEncontrado = document.getElementById("cajaNoEncontrado");
         grid.innerHTML = "";
 
         const filtrados = catalogo.filter(j => {
             const coincideConsola = consolaActual === "TODOS" || j.consola === consolaActual;
             const coincideSubcat = consolaActual !== "Xbox 360" || subcategoriaActual === "TODAS" || j.subcategoria === subcategoriaActual;
-            const coincideTexto = j.titulo.toLowerCase().includes(texto);
+            const coincideTexto = !texto || j.tituloNormalizado.includes(texto);
             return coincideConsola && coincideSubcat && coincideTexto;
         });
+
+        if (catalogo.length > 0 && filtrados.length === 0) {
+            estado.style.display = "none";
+            if (textoOriginal.length > 0) {
+                document.getElementById("textoBuscadoSpan").textContent = textoOriginal;
+                cajaNoEncontrado.style.display = "block";
+            } else {
+                cajaNoEncontrado.style.display = "none";
+                estado.style.display = "block";
+                estado.innerText = "No hay juegos en esta categoría todavía.";
+            }
+        } else {
+            cajaNoEncontrado.style.display = "none";
+            if (catalogo.length > 0) estado.style.display = "none";
+        }
+
+        const fragment = document.createDocumentFragment();
 
         filtrados.forEach(juego => {
             const estaSeleccionado = seleccionados.has(juego.id);
             const card = document.createElement("div");
             card.className = `card-juego ${estaSeleccionado ? "seleccionado" : ""}`;
-            card.onclick = () => toggleSeleccion(juego);
+            card.dataset.id = juego.id;
+            card.onclick = () => toggleSeleccion(juego, card);
 
-            card.innerHTML = `
-                <span class="badge-consola">${juego.etiqueta}</span>
-                <div class="check-seleccion">${estaSeleccionado ? "✓" : "+"}</div>
-                <div class="portada-box">
-                    <img src="${juego.imagen}" alt="${juego.titulo}" loading="lazy">
-                </div>
-                <div class="info-juego">
-                    <div class="titulo-juego">${juego.titulo}</div>
-                </div>
-            `;
-            grid.appendChild(card);
+            const badge = document.createElement("span");
+            badge.className = "badge-consola";
+            badge.textContent = juego.etiqueta;
+
+            const check = document.createElement("div");
+            check.className = "check-seleccion";
+            check.textContent = estaSeleccionado ? "✓" : "+";
+
+            const portadaBox = document.createElement("div");
+            portadaBox.className = "portada-box";
+
+            const img = document.createElement("img");
+            img.src = juego.imagen;
+            img.alt = juego.titulo;
+            img.loading = "lazy";
+            img.onerror = () => manejarErrorPortada(img, juego.id, juego.titulo);
+            portadaBox.appendChild(img);
+
+            const info = document.createElement("div");
+            info.className = "info-juego";
+            const tituloDiv = document.createElement("div");
+            tituloDiv.className = "titulo-juego";
+            tituloDiv.textContent = juego.titulo;
+            info.appendChild(tituloDiv);
+
+            card.appendChild(badge);
+            card.appendChild(check);
+            card.appendChild(portadaBox);
+            card.appendChild(info);
+
+            fragment.appendChild(card);
         });
+
+        grid.appendChild(fragment);
     }
 
-    function toggleSeleccion(juego) {
-        if (seleccionados.has(juego.id)) {
+    function consultarJuegoFaltante() {
+        const juegoBuscado = document.getElementById("buscador").value.trim();
+        const consolaTexto = consolaActual !== "TODOS" ? ` para *${consolaActual}*` : "";
+        const mensaje = `Hola *SERVCOMPTEC EMN*, busco el juego *"${juegoBuscado}"*${consolaTexto} que no vi en el catálogo web. ¿Lo tienen disponible?`;
+        const urlWa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+        window.open(urlWa, "_blank");
+    }
+
+    function toggleSeleccion(juego, cardElement) {
+        const estaSeleccionado = seleccionados.has(juego.id);
+        if (estaSeleccionado) {
             seleccionados.delete(juego.id);
         } else {
             seleccionados.set(juego.id, juego);
         }
+
+        if (cardElement) {
+            cardElement.classList.toggle("seleccionado", !estaSeleccionado);
+            const check = cardElement.querySelector(".check-seleccion");
+            if (check) check.textContent = !estaSeleccionado ? "✓" : "+";
+        }
+
         actualizarBarra();
-        renderizarJuegos();
     }
 
     function actualizarBarra() {
@@ -582,18 +1018,32 @@
 
     function abrirListaModal() {
         const contenedor = document.getElementById("contenedorItemsModal");
+        const barraAcciones = document.getElementById("barraAccionesLista");
+        const totalEnModal = document.getElementById("totalEnModal");
         contenedor.innerHTML = "";
 
         if (seleccionados.size === 0) {
-            contenedor.innerHTML = "<p style='color:#64748b;text-align:center;padding:20px;'>Aún no has seleccionado ningún juego.</p>";
+            barraAcciones.style.display = "none";
+            contenedor.innerHTML = "<p style='color:#64748b;text-align:center;padding:15px;'>Aún no has seleccionado portadas del catálogo.</p>";
         } else {
+            barraAcciones.style.display = "flex";
+            totalEnModal.innerText = `${seleccionados.size} juego${seleccionados.size !== 1 ? "s" : ""} en tu lista`;
+
             seleccionados.forEach((juego, id) => {
                 const div = document.createElement("div");
                 div.className = "item-lista-modal";
-                div.innerHTML = `
-                    <span><b>[${juego.etiqueta}]</b> ${juego.titulo}</span>
-                    <button class="btn-quitar" onclick="quitarDesdeModal('${id}')">Quitar</button>
-                `;
+
+                const span = document.createElement("span");
+                span.innerHTML = `<b>[${juego.etiqueta}]</b> `;
+                span.appendChild(document.createTextNode(juego.titulo));
+
+                const btn = document.createElement("button");
+                btn.className = "btn-quitar";
+                btn.textContent = "Quitar";
+                btn.onclick = () => quitarDesdeModal(id);
+
+                div.appendChild(span);
+                div.appendChild(btn);
                 contenedor.appendChild(div);
             });
         }
@@ -602,14 +1052,32 @@
 
     function quitarDesdeModal(id) {
         seleccionados.delete(id);
+        const card = document.querySelector(`.card-juego[data-id="${id}"]`);
+        if (card) {
+            card.classList.remove("seleccionado");
+            const check = card.querySelector(".check-seleccion");
+            if (check) check.textContent = "+";
+        }
         actualizarBarra();
-        renderizarJuegos();
+        abrirListaModal();
+    }
+
+    function vaciarSeleccion() {
+        seleccionados.clear();
+        document.querySelectorAll(".card-juego.seleccionado").forEach(card => {
+            card.classList.remove("seleccionado");
+            const check = card.querySelector(".check-seleccion");
+            if (check) check.textContent = "+";
+        });
+        actualizarBarra();
         abrirListaModal();
     }
 
     function enviarWhatsApp() {
-        if (seleccionados.size === 0) {
-            alert("Por favor selecciona al menos un juego de la lista.");
+        const extras = document.getElementById("juegosExtra").value.trim();
+
+        if (seleccionados.size === 0 && !extras) {
+            alert("Por favor selecciona al menos un juego de la lista o escribe el juego que buscas en 'Ver Lista'.");
             return;
         }
 
@@ -618,15 +1086,21 @@
 
         let mensaje = `Hola *SERVCOMPTEC EMN*, quiero cotizar/pedir esta lista de juegos:\n\n`;
         if (nombre) mensaje += `👤 *Cliente:* ${nombre}\n`;
-        mensaje += `🎮 *Modalidad:* ${servicio}\n\n*JUEGOS SELECCIONADOS:*\n`;
+        mensaje += `🎮 *Modalidad:* ${servicio}\n`;
 
-        let i = 1;
-        seleccionados.forEach(j => {
-            mensaje += `${i}. [${j.etiqueta}] ${j.titulo}\n`;
-            i++;
-        });
+        if (seleccionados.size > 0) {
+            mensaje += `\n*JUEGOS SELECCIONADOS:*\n`;
+            let i = 1;
+            seleccionados.forEach(j => {
+                mensaje += `${i}. [${j.etiqueta}] ${j.titulo}\n`;
+                i++;
+            });
+            mensaje += `\n📦 *Total catálogo:* ${seleccionados.size} juego${seleccionados.size !== 1 ? "s" : ""}\n`;
+        }
 
-        mensaje += `\n📦 *Total:* ${seleccionados.size} juegos`;
+        if (extras) {
+            mensaje += `\n🔎 *Juegos adicionales consultados:*\n${extras}\n`;
+        }
 
         const urlWa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
         window.open(urlWa, "_blank");
@@ -634,6 +1108,9 @@
 
     function abrirModal(id) { document.getElementById(id).classList.add("abierto"); }
     function cerrarModal(id) { document.getElementById(id).classList.remove("abierto"); }
+    function cerrarSiClickFuera(event, id) {
+        if (event.target.id === id) cerrarModal(id);
+    }
 </script>
 
 </body>

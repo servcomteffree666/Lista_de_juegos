@@ -13,6 +13,8 @@
             --blanco: #ffffff;
             --texto: #1e293b;
             --verde-wa: #25D366;
+            --dorado: #f59e0b;
+            --dorado-oscuro: #d97706;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
@@ -118,6 +120,18 @@
             border-color: var(--celeste);
         }
 
+        /* ESTILO DESTACADO PARA PROMOCIONES */
+        .filtro-btn.btn-promo {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: var(--dorado);
+            color: #fde68a;
+        }
+        .filtro-btn.btn-promo.activo, .filtro-btn.btn-promo:hover {
+            background: var(--dorado);
+            color: var(--azul-oscuro);
+            border-color: var(--dorado);
+        }
+
         /* SUBFILTROS XBOX 360 */
         .subfiltros {
             display: none;
@@ -184,6 +198,12 @@
             gap: 14px;
         }
 
+        /* GRID MÁS GRANDE Y LIMPIO PARA LA PESTAÑA PROMOCIONES */
+        .grid-juegos.modo-promos {
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
         .card-juego {
             background: var(--blanco);
             border-radius: 10px;
@@ -199,7 +219,12 @@
         }
 
         .card-juego:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(11,37,69,0.12); }
+        .card-juego.es-promo {
+            border-color: var(--dorado);
+            border-radius: 12px;
+        }
         .card-juego.seleccionado { border-color: var(--celeste); background: #f0f9ff; }
+        .card-juego.es-promo.seleccionado { border-color: var(--celeste); background: #fffbeb; }
 
         .badge-consola {
             position: absolute;
@@ -212,6 +237,12 @@
             padding: 2px 6px;
             border-radius: 5px;
             z-index: 2;
+        }
+        .badge-consola.badge-promo {
+            background: var(--dorado-oscuro);
+            color: #ffffff;
+            font-size: 11px;
+            padding: 3px 8px;
         }
 
         .check-seleccion {
@@ -256,8 +287,73 @@
             display: block;
         }
 
-        .info-juego { padding: 8px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        /* IMAGEN DE PROMOCIÓN SIN RECORTE */
+        .card-juego.es-promo .portada-box {
+            aspect-ratio: auto;
+            min-height: 240px;
+            max-height: 460px;
+            background: #0f172a;
+        }
+        .card-juego.es-promo .portada-box img {
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: contain;
+        }
+
+        .info-juego { padding: 8px; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
         .titulo-juego { font-size: 13px; font-weight: 700; color: var(--azul-oscuro); line-height: 1.25; text-align: center; }
+
+        .card-juego.es-promo .info-juego {
+            padding: 12px;
+        }
+        .card-juego.es-promo .titulo-juego {
+            font-size: 15px;
+        }
+
+        .badge-precio-promo {
+            align-self: center;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .acciones-promo {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .btn-ver-promo {
+            background: #e2e8f0;
+            color: var(--azul-oscuro);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-quiero-promo {
+            background: var(--verde-wa);
+            color: #052e16;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
 
         /* FOOTER DE TIENDA */
         footer {
@@ -363,6 +459,10 @@
                 grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
             }
+            .grid-juegos.modo-promos {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
             .titulo-juego { font-size: 12px; }
             .resumen-pedido span { display: none; }
             .resumen-pedido strong { font-size: 13px; }
@@ -410,6 +510,42 @@
             border-radius: 8px;
             font-size: 14px;
             font-family: inherit;
+        }
+
+        /* LIGHTBOX DE PROMOCIONES */
+        #modalPromoPreview .modal-contenido {
+            max-width: 640px;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+        #modalPromoPreview .modal-body {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        #promoPreviewImg {
+            width: 100%;
+            max-height: 62vh;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #020617;
+        }
+        .promo-preview-info {
+            width: 100%;
+            text-align: center;
+        }
+        .promo-preview-info h4 {
+            font-size: 17px;
+            color: #fde68a;
+            margin-bottom: 6px;
+        }
+        .promo-preview-acciones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 100%;
         }
 
         .info-box-tienda {
@@ -489,6 +625,20 @@
             cursor: pointer;
         }
 
+        .subtitulo-seccion-modal {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--azul-medio);
+            text-transform: uppercase;
+            margin-top: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .subtitulo-seccion-modal.promo {
+            color: #b45309;
+            border-bottom-color: #f59e0b;
+        }
+
         .item-lista-modal {
             display: flex;
             justify-content: space-between;
@@ -541,6 +691,8 @@
 
 <div class="filtros" id="barraFiltros">
     <button class="filtro-btn activo" onclick="cambiarConsola('TODOS', this)">Todos</button>
+    <button class="filtro-btn btn-promo" onclick="cambiarConsola('Promociones', this)">🔥 Promociones</button>
+    <button class="filtro-btn" onclick="cambiarConsola('PS5', this)">PS5</button>
     <button class="filtro-btn" onclick="cambiarConsola('PS4', this)">PS4</button>
     <button class="filtro-btn" onclick="cambiarConsola('Switch', this)">Nintendo Switch</button>
     <button class="filtro-btn" onclick="cambiarConsola('Xbox 360', this)">Xbox 360</button>
@@ -603,6 +755,27 @@
     </div>
 </div>
 
+<!-- MODAL LIGHTBOX PARA VER FLYER DE PROMOCIÓN EN GRANDE -->
+<div class="modal" id="modalPromoPreview" onclick="cerrarSiClickFuera(event, 'modalPromoPreview')">
+    <div class="modal-contenido">
+        <div class="modal-header">
+            <h3>🔥 Detalle de Promoción</h3>
+            <button onclick="cerrarModal('modalPromoPreview')" style="background:none;border:none;color:white;font-size:22px;cursor:pointer;line-height:1;">&times;</button>
+        </div>
+        <div class="modal-body">
+            <img id="promoPreviewImg" src="" alt="Promoción">
+            <div class="promo-preview-info">
+                <h4 id="promoPreviewTitulo"></h4>
+                <span id="promoPreviewPrecio" class="badge-precio-promo" style="display:none;"></span>
+            </div>
+            <div class="promo-preview-acciones">
+                <button class="btn-ver-promo" id="btnTogglePromoModal">+ Agregar a mi lista</button>
+                <button class="btn-quiero-promo" id="btnWhatsappPromoModal">📲 Quiero esta promo</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- MODAL UBICACIÓN Y HORARIOS -->
 <div class="modal" id="modalTienda" onclick="cerrarSiClickFuera(event, 'modalTienda')">
     <div class="modal-contenido">
@@ -650,7 +823,7 @@
 <div class="modal" id="modalLista" onclick="cerrarSiClickFuera(event, 'modalLista')">
     <div class="modal-contenido">
         <div class="modal-header">
-            <h3>Tu Lista de Juegos</h3>
+            <h3>Tu Lista Seleccionada</h3>
             <button onclick="cerrarModal('modalLista')" style="background:none;border:none;color:white;font-size:22px;cursor:pointer;line-height:1;">&times;</button>
         </div>
         <div class="modal-body">
@@ -663,7 +836,7 @@
             
             <label><b>¿Dónde se instalarán?</b></label>
             <select id="tipoServicio">
-                <option value="Consola Propia (en tienda)">En mi consola (PS4 / Switch / Wii / etc.)</option>
+                <option value="Consola Propia (en tienda)">En mi consola (PS5 / PS4 / Switch / Wii / etc.)</option>
                 <option value="Disco Externo 500 GB">Disco Duro 500 GB</option>
                 <option value="Disco Externo 1 TB">Disco Duro 1 TB</option>
             </select>
@@ -672,7 +845,7 @@
             <textarea id="juegosExtra" rows="2" placeholder="Ej: Pes 2013, God of War Ascension..."></textarea>
 
             <div class="barra-acciones-lista" id="barraAccionesLista" style="display:none;">
-                <span style="font-size:13px;font-weight:700;color:var(--azul-oscuro);" id="totalEnModal">0 juegos</span>
+                <span style="font-size:13px;font-weight:700;color:var(--azul-oscuro);" id="totalEnModal">0 elementos</span>
                 <button class="btn-vaciar" onclick="vaciarSeleccion()">🗑️ Vaciar lista</button>
             </div>
 
@@ -695,6 +868,7 @@
     let seleccionados = new Map();
     let consolaActual = "TODOS";
     let subcategoriaActual = "TODAS";
+    let promoEnPreview = null;
 
     window.onload = () => {
         actualizarEstadoHorario();
@@ -712,7 +886,6 @@
         let mensajeDetalle = "";
 
         if (dia >= 1 && dia <= 5) {
-            // Lunes a Viernes: 9:30 (570) a 12:00 (720) y 14:30 (870) a 19:00 (1140)
             if ((minutosActuales >= 570 && minutosActuales < 720) || (minutosActuales >= 870 && minutosActuales < 1140)) {
                 abierto = true;
                 mensajeDetalle = minutosActuales < 720 ? "Abierto ahora (cierra a las 12:00)" : "Abierto ahora (cierra a las 19:00)";
@@ -724,7 +897,6 @@
                 mensajeDetalle = dia === 5 ? "Cerrado · Abre el sábado a las 09:00" : "Cerrado · Abre mañana a las 09:30";
             }
         } else if (dia === 6) {
-            // Sábado: 9:00 (540) a 13:00 (780)
             if (minutosActuales >= 540 && minutosActuales < 780) {
                 abierto = true;
                 mensajeDetalle = "Abierto ahora (cierra a las 13:00)";
@@ -772,11 +944,13 @@
         return texto
             .toLowerCase()
             .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "");
+            .replace(/[̀-ͯ]/g, "");
     }
 
     function normalizarConsola(nombreCarpeta) {
         const n = normalizarTexto(nombreCarpeta);
+        if (n.includes("promo") || n.includes("oferta") || n.includes("combo")) return "Promociones";
+        if (n.includes("ps5") || n.includes("playstation 5")) return "PS5";
         if (n.includes("ps4")) return "PS4";
         if (n.includes("ps3")) return "PS3";
         if (n.includes("ps2")) return "PS2";
@@ -793,6 +967,19 @@
         if (n.includes("arcade")) return "Arcade";
         if (n.includes("kinect")) return "Kinect";
         return subcatPadre || "Juegos Xbox 360";
+    }
+
+    /* EXTRAER PRECIO DESDE EL NOMBRE DEL ARCHIVO DE PROMOCIÓN (Ej: "Combo PS4 - 150 Bs.jpg") */
+    function extraerTituloYPrecio(nombreLimpio, esPromo) {
+        if (!esPromo) return { titulo: nombreLimpio, precio: "" };
+        const match = nombreLimpio.match(/^(.*?)\s*[-–]\s*(\d+(?:[.,]\d+)?\s*(?:bs|bob|\$us|usd|\$)|(?:bs|bob|\$)\s*\d+(?:[.,]\d+)?)$/i);
+        if (match) {
+            return {
+                titulo: match[1].trim(),
+                precio: match[2].trim()
+            };
+        }
+        return { titulo: nombreLimpio, precio: "" };
     }
 
     async function listarArchivosDrive(folderId) {
@@ -848,38 +1035,44 @@
         }
     }
 
-    function obtenerUrlImagen(file) {
+    function obtenerUrlImagen(file, size = "500") {
         if (file.thumbnailLink) {
-            return file.thumbnailLink.replace(/=s\d+$/, "=s500");
+            return file.thumbnailLink.replace(/=s\d+$/, `=s${size}`);
         }
-        return `https://lh3.googleusercontent.com/d/${file.id}=w500`;
+        return `https://lh3.googleusercontent.com/d/${file.id}=w${size}`;
     }
 
     function manejarErrorPortada(img, fileId, titulo) {
         if (!img.dataset.fallback1) {
             img.dataset.fallback1 = "true";
-            img.src = `https://lh3.googleusercontent.com/d/${fileId}=w500`;
+            img.src = `https://lh3.googleusercontent.com/d/${fileId}=w800`;
         } else if (!img.dataset.fallback2) {
             img.dataset.fallback2 = "true";
-            img.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w500`;
+            img.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
         } else {
             img.onerror = null;
-            img.parentElement.innerHTML = `<div style="padding:12px;text-align:center;color:#64748b;font-size:12px;font-weight:600;">🎮<br>${titulo}</div>`;
+            img.parentElement.innerHTML = `<div style="padding:12px;text-align:center;color:#94a3b8;font-size:12px;font-weight:600;">🎮<br>${titulo}</div>`;
         }
     }
 
     function agregarJuegoCatalogo(file, consola, subcategoria) {
         const nombreLimpio = file.name.replace(/\.[^/.]+$/, "").trim();
-        const etiqueta = subcategoria && subcategoria !== "Juegos Xbox 360" ? `Xbox 360 · ${subcategoria}` : consola;
+        const esPromo = consola === "Promociones";
+        const { titulo, precio } = extraerTituloYPrecio(nombreLimpio, esPromo);
+        const etiqueta = esPromo
+            ? "Promoción"
+            : (subcategoria && subcategoria !== "Juegos Xbox 360" ? `Xbox 360 · ${subcategoria}` : consola);
 
         catalogo.push({
             id: file.id,
-            titulo: nombreLimpio,
+            titulo: titulo,
+            precio: precio,
             tituloNormalizado: normalizarTexto(nombreLimpio),
             consola: consola,
             subcategoria: subcategoria,
             etiqueta: etiqueta,
-            imagen: obtenerUrlImagen(file)
+            imagen: obtenerUrlImagen(file, esPromo ? "900" : "500"),
+            imagenHD: obtenerUrlImagen(file, "1400")
         });
     }
 
@@ -918,7 +1111,12 @@
         const cajaNoEncontrado = document.getElementById("cajaNoEncontrado");
         grid.innerHTML = "";
 
+        // Ajusta el tamaño del grid si está viendo la pestaña de Promociones
+        grid.classList.toggle("modo-promos", consolaActual === "Promociones");
+
         const filtrados = catalogo.filter(j => {
+            // Oculta las promociones de la vista "TODOS" para no mezclarlas alfabéticamente con juegos
+            if (consolaActual === "TODOS" && j.consola === "Promociones") return false;
             const coincideConsola = consolaActual === "TODOS" || j.consola === consolaActual;
             const coincideSubcat = consolaActual !== "Xbox 360" || subcategoriaActual === "TODAS" || j.subcategoria === subcategoriaActual;
             const coincideTexto = !texto || j.tituloNormalizado.includes(texto);
@@ -933,7 +1131,9 @@
             } else {
                 cajaNoEncontrado.style.display = "none";
                 estado.style.display = "block";
-                estado.innerText = "No hay juegos en esta categoría todavía.";
+                estado.innerText = consolaActual === "Promociones"
+                    ? "No hay promociones publicadas por el momento."
+                    : "No hay juegos en esta categoría todavía.";
             }
         } else {
             cajaNoEncontrado.style.display = "none";
@@ -943,15 +1143,16 @@
         const fragment = document.createDocumentFragment();
 
         filtrados.forEach(juego => {
+            const esPromo = juego.consola === "Promociones";
             const estaSeleccionado = seleccionados.has(juego.id);
             const card = document.createElement("div");
-            card.className = `card-juego ${estaSeleccionado ? "seleccionado" : ""}`;
+            card.className = `card-juego ${esPromo ? "es-promo" : ""} ${estaSeleccionado ? "seleccionado" : ""}`;
             card.dataset.id = juego.id;
             card.onclick = () => toggleSeleccion(juego, card);
 
             const badge = document.createElement("span");
-            badge.className = "badge-consola";
-            badge.textContent = juego.etiqueta;
+            badge.className = `badge-consola ${esPromo ? "badge-promo" : ""}`;
+            badge.textContent = esPromo ? "🔥 Promo" : juego.etiqueta;
 
             const check = document.createElement("div");
             check.className = "check-seleccion";
@@ -974,6 +1175,38 @@
             tituloDiv.textContent = juego.titulo;
             info.appendChild(tituloDiv);
 
+            if (esPromo && juego.precio) {
+                const precioSpan = document.createElement("span");
+                precioSpan.className = "badge-precio-promo";
+                precioSpan.textContent = `💰 ${juego.precio}`;
+                info.appendChild(precioSpan);
+            }
+
+            if (esPromo) {
+                const acciones = document.createElement("div");
+                acciones.className = "acciones-promo";
+
+                const btnVer = document.createElement("button");
+                btnVer.className = "btn-ver-promo";
+                btnVer.textContent = "🔍 Ver flyer";
+                btnVer.onclick = (e) => {
+                    e.stopPropagation();
+                    abrirPreviewPromo(juego);
+                };
+
+                const btnWa = document.createElement("button");
+                btnWa.className = "btn-quiero-promo";
+                btnWa.textContent = "📲 Quiero esta promo";
+                btnWa.onclick = (e) => {
+                    e.stopPropagation();
+                    pedirPromoDirecta(juego);
+                };
+
+                acciones.appendChild(btnVer);
+                acciones.appendChild(btnWa);
+                info.appendChild(acciones);
+            }
+
             card.appendChild(badge);
             card.appendChild(check);
             card.appendChild(portadaBox);
@@ -985,9 +1218,45 @@
         grid.appendChild(fragment);
     }
 
+    function abrirPreviewPromo(juego) {
+        promoEnPreview = juego;
+        document.getElementById("promoPreviewImg").src = juego.imagenHD || juego.imagen;
+        document.getElementById("promoPreviewTitulo").textContent = juego.titulo;
+
+        const precioEl = document.getElementById("promoPreviewPrecio");
+        if (juego.precio) {
+            precioEl.style.display = "inline-block";
+            precioEl.textContent = `💰 ${juego.precio}`;
+        } else {
+            precioEl.style.display = "none";
+        }
+
+        const btnToggle = document.getElementById("btnTogglePromoModal");
+        const actualizarTextoBtn = () => {
+            btnToggle.textContent = seleccionados.has(juego.id) ? "✓ En mi lista (quitar)" : "+ Agregar a mi lista";
+        };
+        actualizarTextoBtn();
+        btnToggle.onclick = () => {
+            const card = document.querySelector(`.card-juego[data-id="${juego.id}"]`);
+            toggleSeleccion(juego, card);
+            actualizarTextoBtn();
+        };
+
+        document.getElementById("btnWhatsappPromoModal").onclick = () => pedirPromoDirecta(juego);
+
+        abrirModal("modalPromoPreview");
+    }
+
+    function pedirPromoDirecta(juego) {
+        const precioTxt = juego.precio ? ` (${juego.precio})` : "";
+        const mensaje = `Hola *SERVCOMPTEC EMN*, quiero información sobre la promoción: *${juego.titulo}*${precioTxt}.`;
+        const urlWa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+        window.open(urlWa, "_blank");
+    }
+
     function consultarJuegoFaltante() {
         const juegoBuscado = document.getElementById("buscador").value.trim();
-        const consolaTexto = consolaActual !== "TODOS" ? ` para *${consolaActual}*` : "";
+        const consolaTexto = (consolaActual !== "TODOS" && consolaActual !== "Promociones") ? ` para *${consolaActual}*` : "";
         const mensaje = `Hola *SERVCOMPTEC EMN*, busco el juego *"${juegoBuscado}"*${consolaTexto} que no vi en el catálogo web. ¿Lo tienen disponible?`;
         const urlWa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
         window.open(urlWa, "_blank");
@@ -1011,9 +1280,9 @@
     }
 
     function actualizarBarra() {
-        const totalJuegos = seleccionados.size;
-        document.getElementById("contadorJuegos").innerText = `${totalJuegos} seleccionado${totalJuegos !== 1 ? "s" : ""}`;
-        document.getElementById("subtituloPedido").innerText = totalJuegos > 0 ? "Listo para enviar por WhatsApp" : "Toca las portadas para armar tu lista";
+        const total = seleccionados.size;
+        document.getElementById("contadorJuegos").innerText = `${total} seleccionado${total !== 1 ? "s" : ""}`;
+        document.getElementById("subtituloPedido").innerText = total > 0 ? "Listo para enviar por WhatsApp" : "Toca las portadas para armar tu lista";
     }
 
     function abrirListaModal() {
@@ -1024,30 +1293,57 @@
 
         if (seleccionados.size === 0) {
             barraAcciones.style.display = "none";
-            contenedor.innerHTML = "<p style='color:#64748b;text-align:center;padding:15px;'>Aún no has seleccionado portadas del catálogo.</p>";
+            contenedor.innerHTML = "<p style='color:#64748b;text-align:center;padding:15px;'>Aún no has seleccionado portadas ni promociones.</p>";
         } else {
-            barraAcciones.style.display = "flex";
-            totalEnModal.innerText = `${seleccionados.size} juego${seleccionados.size !== 1 ? "s" : ""} en tu lista`;
-
-            seleccionados.forEach((juego, id) => {
-                const div = document.createElement("div");
-                div.className = "item-lista-modal";
-
-                const span = document.createElement("span");
-                span.innerHTML = `<b>[${juego.etiqueta}]</b> `;
-                span.appendChild(document.createTextNode(juego.titulo));
-
-                const btn = document.createElement("button");
-                btn.className = "btn-quitar";
-                btn.textContent = "Quitar";
-                btn.onclick = () => quitarDesdeModal(id);
-
-                div.appendChild(span);
-                div.appendChild(btn);
-                contenedor.appendChild(div);
+            const promos = [];
+            const juegos = [];
+            seleccionados.forEach((item) => {
+                if (item.consola === "Promociones") promos.push(item);
+                else juegos.push(item);
             });
+
+            barraAcciones.style.display = "flex";
+            totalEnModal.innerText = `${seleccionados.size} elemento${seleccionados.size !== 1 ? "s" : ""} en tu lista`;
+
+            if (promos.length > 0) {
+                const sub = document.createElement("div");
+                sub.className = "subtitulo-seccion-modal promo";
+                sub.textContent = `🔥 Promociones (${promos.length})`;
+                contenedor.appendChild(sub);
+
+                promos.forEach(item => contenedor.appendChild(crearFilaModal(item)));
+            }
+
+            if (juegos.length > 0) {
+                const sub = document.createElement("div");
+                sub.className = "subtitulo-seccion-modal";
+                sub.textContent = `🎮 Juegos (${juegos.length})`;
+                contenedor.appendChild(sub);
+
+                juegos.forEach(item => contenedor.appendChild(crearFilaModal(item)));
+            }
         }
         abrirModal("modalLista");
+    }
+
+    function crearFilaModal(item) {
+        const div = document.createElement("div");
+        div.className = "item-lista-modal";
+
+        const span = document.createElement("span");
+        const etiquetaTxt = item.consola === "Promociones" ? "PROMO" : item.etiqueta;
+        const precioTxt = item.precio ? ` (${item.precio})` : "";
+        span.innerHTML = `<b>[${etiquetaTxt}]</b> `;
+        span.appendChild(document.createTextNode(item.titulo + precioTxt));
+
+        const btn = document.createElement("button");
+        btn.className = "btn-quitar";
+        btn.textContent = "Quitar";
+        btn.onclick = () => quitarDesdeModal(item.id);
+
+        div.appendChild(span);
+        div.appendChild(btn);
+        return div;
     }
 
     function quitarDesdeModal(id) {
@@ -1077,29 +1373,57 @@
         const extras = document.getElementById("juegosExtra").value.trim();
 
         if (seleccionados.size === 0 && !extras) {
-            alert("Por favor selecciona al menos un juego de la lista o escribe el juego que buscas en 'Ver Lista'.");
+            alert("Por favor selecciona al menos un juego o promoción de la lista, o escribe lo que buscas en 'Ver Lista'.");
             return;
         }
 
         const nombre = document.getElementById("nombreCliente").value.trim();
         const servicio = document.getElementById("tipoServicio").value;
 
-        let mensaje = `Hola *SERVCOMPTEC EMN*, quiero cotizar/pedir esta lista de juegos:\n\n`;
-        if (nombre) mensaje += `👤 *Cliente:* ${nombre}\n`;
-        mensaje += `🎮 *Modalidad:* ${servicio}\n`;
+        const promos = [];
+        const juegos = [];
+        seleccionados.forEach(item => {
+            if (item.consola === "Promociones") promos.push(item);
+            else juegos.push(item);
+        });
 
-        if (seleccionados.size > 0) {
-            mensaje += `\n*JUEGOS SELECCIONADOS:*\n`;
-            let i = 1;
-            seleccionados.forEach(j => {
-                mensaje += `${i}. [${j.etiqueta}] ${j.titulo}\n`;
-                i++;
+        let mensaje = `Hola *SERVCOMPTEC EMN*, quiero cotizar/pedir esta lista:
+
+`;
+        if (nombre) mensaje += `👤 *Cliente:* ${nombre}
+`;
+        mensaje += `🎮 *Modalidad:* ${servicio}
+`;
+
+        if (promos.length > 0) {
+            mensaje += `
+*PROMOCIONES SELECCIONADAS:*
+`;
+            promos.forEach((p, idx) => {
+                const precioTxt = p.precio ? ` (${p.precio})` : "";
+                mensaje += `${idx + 1}. 🔥 ${p.titulo}${precioTxt}
+`;
             });
-            mensaje += `\n📦 *Total catálogo:* ${seleccionados.size} juego${seleccionados.size !== 1 ? "s" : ""}\n`;
+        }
+
+        if (juegos.length > 0) {
+            mensaje += `
+*JUEGOS SELECCIONADOS:*
+`;
+            juegos.forEach((j, idx) => {
+                mensaje += `${idx + 1}. [${j.etiqueta}] ${j.titulo}
+`;
+            });
+            mensaje += `
+📦 *Total juegos:* ${juegos.length} juego${juegos.length !== 1 ? "s" : ""}
+`;
         }
 
         if (extras) {
-            mensaje += `\n🔎 *Juegos adicionales consultados:*\n${extras}\n`;
+            mensaje += `
+🔎 *Juegos adicionales consultados:*
+${extras}
+`;
         }
 
         const urlWa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
